@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "whatsupin": {
+      "type": "http",
+      "url": "https://whatsupin.ai/mcp"
+    }
+  }
+}

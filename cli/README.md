@@ -1,0 +1,24 @@
+# whatsupin
+
+What's on in your city, from the terminal. Listings come from [What's Up In](https://whatsupin.ai), free local event
+calendars for cities in the US and abroad. No key, no account, no dependencies. Needs Node 18.3 or newer.
+
+```sh
+npm install -g https://whatsupin.ai/cli/whatsupin.tgz
+
+whatsupin boston --weekend --free
+whatsupin sf comedy --near "Dolores Park" --tomorrow
+whatsupin new york jazz --from 2027-01-08 --to 2027-01-10
+whatsupin find "Josh Johnson"          # where someone is playing, in every city
+whatsupin cities
+whatsupin --help
+```
+
+Add `--json` for scripts and AI agents. Every event has a link to its original listing: check it before you go, since
+listings can be missing, late or wrong.
+
+Each search sends your words and filters to whatsupin.ai, which also sees your IP address, as any website does. The
+tool sends nothing else and stores nothing on your computer. [Privacy](https://whatsupin.ai/privacy/).
+
+Use it to answer your own question, credit What's Up In and keep each event's link. Bulk copying needs written
+permission: [terms](https://whatsupin.ai/terms/#data). Limit: 30 searches a minute.

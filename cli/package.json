@@ -1,0 +1,15 @@
+{
+  "name": "whatsupin",
+  "version": "0.1.0",
+  "description": "What's on in your city, from the terminal. Local events from What's Up In (whatsupin.ai): free, no key, no account.",
+  "type": "module",
+  "bin": { "whatsupin": "whatsupin.mjs" },
+  "files": ["whatsupin.mjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.3" },
+  "keywords": ["events", "local-events", "concerts", "things-to-do", "cli", "calendar", "comedy", "meetups"],
+  "homepage": "https://whatsupin.ai/developers/#cli",
+  "repository": { "type": "git", "url": "git+https://github.com/jjchong5/whatsupin.git", "directory": "cli" },
+  "bugs": { "url": "https://whatsupin.ai/contact/", "email": "admin@whatsupin.ai" },
+  "author": "What's Up In <admin@whatsupin.ai> (https://whatsupin.ai)",
+  "license": "MIT"
+}

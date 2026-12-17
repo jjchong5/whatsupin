@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "whatsupin",
+  "description": "Find local events and where artists are playing, with a link to every original listing. Free, no key.",
+  "owner": {
+    "name": "What's Up In",
+    "email": "admin@whatsupin.ai"
+  },
+  "plugins": [
+    {
+      "name": "whatsupin",
+      "source": "./",
+      "description": "Find local events and where artists are playing, with a link to every original listing. Free, no key."
+    }
+  ]
+}

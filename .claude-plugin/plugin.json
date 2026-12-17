@@ -1,0 +1,21 @@
+{
+  "name": "whatsupin",
+  "displayName": "What's Up In",
+  "version": "0.1.0",
+  "description": "Find local events and where artists are playing, with a link to every original listing. Free, no key.",
+  "author": {
+    "name": "What's Up In",
+    "email": "admin@whatsupin.ai"
+  },
+  "homepage": "https://whatsupin.ai/developers/",
+  "repository": "https://github.com/jjchong5/whatsupin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://whatsupin.ai/privacy/",
+  "keywords": [
+    "events",
+    "local-events",
+    "concerts",
+    "things-to-do",
+    "mcp"
+  ]
+}
