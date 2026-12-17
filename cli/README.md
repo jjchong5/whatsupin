@@ -4,7 +4,8 @@ What's on in your city, from the terminal. Listings come from [What's Up In](htt
 calendars for cities in the US and abroad. No key, no account, no dependencies. Needs Node 18.3 or newer.
 
 ```sh
-npm install -g https://whatsupin.ai/cli/whatsupin.tgz
+npx whatsupin boston --weekend     # try it without installing
+npm install -g whatsupin            # or install it
 
 whatsupin boston --weekend --free
 whatsupin sf comedy --near "Dolores Park" --tomorrow

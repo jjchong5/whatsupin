@@ -48,7 +48,8 @@ Try asking:
 Needs Node.js 18.3 or newer.
 
 ```sh
-npm install -g https://whatsupin.ai/cli/whatsupin.tgz
+npx whatsupin boston --weekend     # try it without installing
+npm install -g whatsupin            # or install it
 
 whatsupin boston --weekend --free
 whatsupin sf comedy --near "Dolores Park" --tomorrow
