@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "whatsupin",
-      "source": "./",
+      "source": "./plugin",
       "description": "Find local events and where artists are playing, with a link to every original listing. Free, no key."
     }
   ]

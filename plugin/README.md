@@ -1,0 +1,46 @@
+# What's Up In for Claude
+
+Find local events and where artists are playing, in the cities [What's Up In](https://whatsupin.ai) covers, with a link to every original listing. Free, with no key and no account.
+
+## Install
+
+```
+/plugin marketplace add jjchong5/whatsupin
+/plugin install whatsupin@whatsupin
+```
+
+The plugin adds two things: our MCP server, `https://whatsupin.ai/mcp`, and a short
+[skill](skills/whatsupin-events/SKILL.md) that tells Claude when and how to use it. It has no hooks, runs no program on
+your computer and installs nothing else. The command-line tool in this repo is separate; the plugin doesn't use it.
+
+Try asking:
+
+- "What's free in Boston this weekend?"
+- "Comedy shows near Dolores Park in San Francisco tomorrow night"
+- "Where is Josh Johnson playing next?"
+- "AI conferences in the next three months, in any city"
+
+### What it sends, and what we keep
+
+- **Searches** go to whatsupin.ai: the words, city, dates, and any neighborhood or place you asked about. We answer from
+  our public listings and don't store your search words or tie them to you. We keep daily counts, such as which tool and which city.
+- **Reports and suggestions** (`report_listing_problem`, `suggest_missing_event`) store what is sent, so we can check it.
+  They change no listing by themselves. The skill tells Claude to use them only when you ask or agree.
+- There is no sign-in, and the plugin doesn't read your files or your chat history. Full details: [privacy policy](https://whatsupin.ai/privacy/).
+
+### If something goes wrong
+
+- **No What's Up In tools in Claude:** open `/mcp` (Claude Code) or the plugin's Connectors section (claude.ai) and connect `whatsupin`.
+- **"Too many requests":** each client gets 30 calls a minute. Wait a minute and ask again.
+- **A city isn't found:** ask "which cities does What's Up In cover?".
+- **A listing is wrong:** ask Claude to report it, or write to us.
+
+## Using the listings
+
+Use them to answer your own question, credit What's Up In and keep each event's link. Listings can be missing, late or
+wrong, so check the original before you go. Bulk copying needs written permission: [terms](https://whatsupin.ai/terms/#data). What we log: [privacy policy](https://whatsupin.ai/privacy/).
+
+The code here is MIT licensed. The event listings are not covered by that license.
+
+Problems or ideas: open an issue, or write to admin@whatsupin.ai. Security problems: [SECURITY.md](../SECURITY.md). This repo is generated from our main one, so we apply
+accepted changes there.

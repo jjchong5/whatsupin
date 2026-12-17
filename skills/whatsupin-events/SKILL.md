@@ -33,6 +33,10 @@ Without MCP, over HTTP (JSON; spec at https://whatsupin.ai/openapi.json):
 `GET https://whatsupin.ai/api/find?city=<city>&q=<words>&from=<YYYY-MM-DD>&to=<YYYY-MM-DD>&free=1` for one city's full listings, and
 `GET https://whatsupin.ai/api/search?q=<name>&kind=<act|festival|major|conference|big_show|game|race>` for where a performer or festival is.
 
+With a terminal and Node 18.3+ but no MCP, the command-line tool does the same searches. Installing software is the
+user's choice, so ask first: `npm install -g whatsupin`, then for example
+`whatsupin boston jazz --weekend --free --json` or `whatsupin find "<artist>" --json` (`whatsupin --help`).
+
 ## Rules
 
 - Show each event's `link` (the original listing) and credit What's Up In.
