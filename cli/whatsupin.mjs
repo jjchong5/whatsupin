@@ -3,7 +3,7 @@
 // No dependencies, nothing stored. Built into /cli/ by hub/cli_files.py; docs: docs/CLI.md; test: hub/test_cli.mjs.
 import { parseArgs } from "node:util";
 
-const VERSION = "0.1.0"; // keep in step with package.json (hub/test_cli.mjs checks)
+const VERSION = "0.1.1"; // keep in step with package.json (hub/test_cli.mjs checks)
 const BASE = (process.env.WHATSUPIN_URL || "https://whatsupin.ai").replace(/\/+$/, "");
 // Not "whatsupin-cli": the server files any whatsupin-* agent under our own checks (site/functions/_lib/agent_usage.js).
 const UA = `wui-cli/${VERSION}`;
@@ -64,7 +64,15 @@ const ALLOWED = {
 
 // --- text -----------------------------------------------------------------------------------------------------------
 // Listings are other people's text: drop control characters, so a title can't send escape codes to the terminal.
-const clean = (s) => String(s ?? "").replace(/[\u0000-\u001f\u007f-\u009f‎‏‪-‮⁦-⁩]+/g, " ").replace(/ {2,}/g, " ").trim();
+// Text from listings is third-party: strip what a terminal could act on (control characters, C1, direction marks,
+// zero-width characters, line and paragraph separators) before printing it.
+const UNSAFE = /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb]+/g;
+const clean = (s) => String(s ?? "").replace(UNSAFE, " ").replace(/ {2,}/g, " ").trim();
+// Only web links are printed as links.
+const webLink = (u) => (/^https?:\/\/[^\s]+$/i.test(clean(u)) ? clean(u) : "");
+// --json: the same JSON, with every character outside printable ASCII written as a \u escape, so no listing text
+// reaches the terminal raw. JSON.parse reads it back unchanged.
+const safeJson = (data) => JSON.stringify(data, null, 2).replace(/[^\x20-\x7e\n]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 const color = process.stdout.isTTY && !process.env.NO_COLOR;
 const bold = (s) => (color ? `\x1b[1m${s}\x1b[0m` : s);
 const dim = (s) => (color ? `\x1b[2m${s}\x1b[0m` : s);
@@ -191,7 +199,7 @@ function sayEvents(events, { withCity = false, ids = true, from = "" } = {}) {
     const status = e.status && !/scheduled|confirmed/i.test(e.status) ? clean(e.status).toUpperCase() : "";
     const line = [status, where, price, e.recurring && clean(e.recurring), e.distance_km != null && `${e.distance_km} km`].filter(Boolean).join(" · ");
     if (line) say(`           ${line}`);
-    if (e.link) say(`           ${dim(clean(e.link))}`);
+    if (webLink(e.link)) say(`           ${dim(webLink(e.link))}`);
     if (ids && e.id) say(`           ${dim(`id ${clean(e.id)}`)}`);
   }
 }
@@ -291,7 +299,7 @@ async function main() {
   const limit = values.limit === undefined ? 10 : Number(values.limit);
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Usage("--limit needs a whole number from 1 to 100.");
   const data = await (commands[name] || search)(words, values, limit);
-  if (data !== undefined) say(JSON.stringify(data, null, 2));
+  if (data !== undefined) say(safeJson(data));
 }
 
 process.stdout.on("error", (e) => { if (e.code !== "EPIPE") throw e; }); // `whatsupin sf | head`
