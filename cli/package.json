@@ -1,6 +1,6 @@
 {
   "name": "whatsupin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "What's on in your city, from the terminal. Local events from What's Up In (whatsupin.ai): free, no key, no account.",
   "type": "module",
   "bin": { "whatsupin": "whatsupin.mjs" },

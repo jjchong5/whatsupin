@@ -3,7 +3,7 @@
 // No dependencies, nothing stored. Built into /cli/ by hub/cli_files.py; docs: docs/CLI.md; test: hub/test_cli.mjs.
 import { parseArgs } from "node:util";
 
-const VERSION = "0.1.1"; // keep in step with package.json (hub/test_cli.mjs checks)
+const VERSION = "0.1.2"; // keep in step with package.json (hub/test_cli.mjs checks)
 const BASE = (process.env.WHATSUPIN_URL || "https://whatsupin.ai").replace(/\/+$/, "");
 // Not "whatsupin-cli": the server files any whatsupin-* agent under our own checks (site/functions/_lib/agent_usage.js).
 const UA = `wui-cli/${VERSION}`;
@@ -67,7 +67,11 @@ const ALLOWED = {
 // Text from listings is third-party: strip what a terminal could act on (control characters, C1, direction marks,
 // zero-width characters, line and paragraph separators) before printing it.
 const UNSAFE = /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb]+/g;
-const clean = (s) => String(s ?? "").replace(UNSAFE, " ").replace(/ {2,}/g, " ").trim();
+// Invisible characters that carry hidden text are deleted outright (no space): Unicode tag characters, which can
+// spell out an instruction a reader never sees, and variation selectors (FE00-FE0F, E0100-E01EF), which can
+// smuggle bytes the same way.
+const INVISIBLE = /[\u{E0000}-\u{E007F}\uFE00-\uFE0F\u{E0100}-\u{E01EF}]+/gu;
+const clean = (s) => String(s ?? "").replace(INVISIBLE, "").replace(UNSAFE, " ").replace(/ {2,}/g, " ").trim();
 // Only web links are printed as links.
 const webLink = (u) => (/^https?:\/\/[^\s]+$/i.test(clean(u)) ? clean(u) : "");
 // --json: the same JSON, with every character outside printable ASCII written as a \u escape, so no listing text
