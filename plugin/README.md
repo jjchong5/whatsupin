@@ -23,9 +23,12 @@ Try asking:
 ### What it sends, and what we keep
 
 - **Searches** go to whatsupin.ai: the words, city, dates, and any neighborhood or place you asked about. We answer from
-  our public listings and don't store your search words or tie them to you. We keep daily counts, such as which tool and which city.
-- **Reports and suggestions** (`report_listing_problem`, `suggest_missing_event`) store what is sent, so we can check it.
-  They change no listing by themselves. The skill tells Claude to use them only when you ask or agree.
+  our public listings and don't store your search words or tie them to you. We keep daily counts: which tool, which city,
+  which filters were set (not what was typed), and the company that runs the network the request came from (such as
+  "Comcast"). Never your IP address.
+- **Reports and suggestions** (`report_listing_problem`, `suggest_missing_event`) store what is sent, so we can check it,
+  with a daily code that limits repeat reports: a keyed hash of the day and your network address that can't be turned
+  back into the address, erased once that day is over. They change no listing by themselves. The skill tells Claude to use them only when you ask or agree.
 - There is no sign-in, and the plugin doesn't read your files or your chat history. Full details: [privacy policy](https://whatsupin.ai/privacy/).
 
 ### If something goes wrong

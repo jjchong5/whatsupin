@@ -18,8 +18,9 @@ whatsupin --help
 Add `--json` for scripts and AI agents. Every event has a link to its original listing: check it before you go, since
 listings can be missing, late or wrong.
 
-Each search sends your words and filters to whatsupin.ai, which also sees your IP address, as any website does. The
-tool sends nothing else and stores nothing on your computer. [Privacy](https://whatsupin.ai/privacy/).
+Each search sends your words and filters to whatsupin.ai's MCP server, which also sees your IP address, as any website
+does. We don't store your words or address; we keep daily counts (which tool, which city, the company that runs your
+network). The tool sends nothing else and stores nothing on your computer. [Privacy](https://whatsupin.ai/privacy/).
 
 Use it to answer your own question, credit What's Up In and keep each event's link. Bulk copying needs written
 permission: [terms](https://whatsupin.ai/terms/#data). Limit: 30 searches a minute.
